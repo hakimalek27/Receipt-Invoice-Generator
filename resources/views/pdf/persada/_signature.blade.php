@@ -3,8 +3,9 @@
     $signTitle = $signatoryTitle ?? 'Executive Director';
     $signCompany = $signatoryCompany ?? 'Persada Gemilang Global';
     // Drafts go out unstamped (for client review); issued documents are stamped.
-    $showStamp = ! empty($brand['stamp_data_uri'])
-        && method_exists($document, 'isIssued') && $document->isIssued();
+    // Always show stamp when the PGG stamp asset is available — applies to
+    // drafts and issued docs alike, so previews/printouts show the company chop.
+    $showStamp = ! empty($brand['stamp_data_uri']);
     $dots = str_repeat('.', 31);
 @endphp
 
