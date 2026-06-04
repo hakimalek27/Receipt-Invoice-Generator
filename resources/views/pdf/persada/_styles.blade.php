@@ -30,10 +30,10 @@
        decoration per artwork page (body padding already handles the side gutters). */
     .pgg-art-pages .page-break + div { padding-top: 55mm; padding-bottom: 16mm; }
 
-    /* Salam sits in the body flow, centered, between the recipient/ref block
-       and the salutation (matches the reference layout). */
-    .pgg-salam { text-align: center; margin: 3pt 0 5pt; }
-    .pgg-salam img { max-height: 12mm; width: auto; }
+    /* Salam sits in the body flow, left-aligned, between the recipient/ref block
+       and the salutation. */
+    .pgg-salam { text-align: left; margin: 3pt 0 5pt; }
+    .pgg-salam img { max-height: 24mm; width: auto; }
 
     .pgg-salutation { font-size: 11pt; margin: 0 0 5pt; }
     .pgg-title { font-size: 11pt; font-weight: bold; text-decoration: underline; margin: 0 0 7pt; }
