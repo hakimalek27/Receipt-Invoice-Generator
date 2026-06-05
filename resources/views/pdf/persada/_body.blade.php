@@ -21,10 +21,12 @@
 
     $cur = (empty($document->currency) || $document->currency === 'MYR') ? 'RM' : $document->currency;
 
-    $regionLine = $customer ? trim(implode(' ', array_filter([
-        $customer->postcode ?? null, $customer->city ?? null,
-        $customer->state ?? null, $customer->country ?? null,
-    ]))) : '';
+    // Customer address is a single textarea on the form — admin presses
+    // Enter to break lines. Render each line as its own <div> so the address
+    // stacks vertically in the PDF (mirrors the Wehdah _bill-to.blade.php pattern).
+    $addressLines = ! empty($customer?->address)
+        ? array_values(array_filter(array_map('trim', preg_split('/\r\n|\r|\n/', (string) $customer->address))))
+        : [];
 @endphp
 <!DOCTYPE html>
 <html>
@@ -56,7 +58,7 @@
                 <div class="pgg-col-left">
                     @if($attn)<div class="pgg-recipient-attn">{{ $attn }}</div>@endif
                     <div>{{ $recipientName }}</div>
-                    @if(! empty($customer?->address))<div>{{ $customer->address }}</div>@endif
+                    @foreach($addressLines as $line)<div>{{ $line }}</div>@endforeach
                 </div>
                 <div class="pgg-col-right">
                     <table class="pgg-meta">
@@ -85,7 +87,7 @@
                     <div class="pgg-recipient-label">{{ $customerLabel }}</div>
                     @if($attn)<div class="pgg-recipient-attn">{{ $attn }}</div>@endif
                     <div>{{ $recipientName }}</div>
-                    @if(! empty($customer?->address))<div>{{ $customer->address }}</div>@endif
+                    @foreach($addressLines as $line)<div>{{ $line }}</div>@endforeach
                 </div>
                 <div class="pgg-col-right">
                     <table class="pgg-meta">
