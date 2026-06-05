@@ -15,7 +15,7 @@
        <thead> repeat — so per-chunk in-flow spacers are the robust mechanism). */
     @page { size: A4; margin: 0; }
     body { font-family: 'Helvetica', 'DejaVu Sans', sans-serif; font-size: 11pt; color: #000;
-           margin: 0; padding: 0 25mm 16mm; }
+           margin: 0; padding: 0 25mm 10mm; }
 
     /* Full-page letterhead, painted behind content (fixed = repeats on every page). */
     .pgg-letterhead-bg { position: fixed; top: 0; left: 0; width: 210mm; height: 297mm; z-index: -1; }
@@ -23,17 +23,18 @@
 
     /* In-flow header clearance emitted at the start of every chunk (each chunk
        starts a new page, so this gives consistent top clearance on every page). */
-    .pgg-page-top { height: 55mm; }
+    .pgg-page-top { height: 52mm; }
 
     /* Appended artwork pages start on their own page (.page-break), where the body's
        one-time top padding no longer applies, so re-clear the header band / corner
        decoration per artwork page (body padding already handles the side gutters). */
     .pgg-art-pages .page-break + div { padding-top: 55mm; padding-bottom: 16mm; }
 
-    /* Salam sits in the body flow, left-aligned, between the recipient/ref block
-       and the salutation. */
-    .pgg-salam { text-align: left; margin: 3pt 0 5pt; }
-    .pgg-salam img { max-height: 24mm; width: auto; }
+    /* Salam sits in the body flow, left-aligned, between the recipient/ref
+       block and the salutation. Zero bottom margin keeps salam flush with
+       the salutation line below it. */
+    .pgg-salam { text-align: left; margin: 0; }
+    .pgg-salam img { max-height: 30mm; width: auto; }
 
     .pgg-salutation { font-size: 11pt; margin: 0 0 5pt; }
     .pgg-title { font-size: 11pt; font-weight: bold; text-decoration: underline; margin: 0 0 7pt; }
@@ -42,7 +43,7 @@
     .pgg-intro { font-size: 10pt; margin: 0 0 8pt; }
     .pgg-extra-note { font-size: 9pt; font-style: italic; color: #444; margin: 0 0 8pt; }
 
-    .pgg-cols { display: table; width: 100%; margin-bottom: 10pt; }
+    .pgg-cols { display: table; width: 100%; margin-bottom: 6pt; }
     .pgg-col-left { display: table-cell; width: 58%; vertical-align: top; padding-right: 14px; font-size: 10pt; line-height: 1.45; text-align: justify; }
     .pgg-col-right { display: table-cell; width: 42%; vertical-align: top; }
     .pgg-recipient-label { font-weight: bold; color: {{ $navy }}; margin-bottom: 3pt; }
@@ -51,7 +52,7 @@
 
     table.pgg-meta { width: 100%; font-size: 9.5pt; border-collapse: collapse; }
     table.pgg-meta td { padding: 1pt 0; vertical-align: top; }
-    table.pgg-meta .k { width: 38%; white-space: nowrap; text-align: right; padding-right: 4pt; }
+    table.pgg-meta .k { width: 38%; white-space: nowrap; text-align: left; padding-right: 8pt; }
     table.pgg-meta .colon { width: 5%; }
     table.pgg-meta .v { text-align: left; }
 
@@ -85,7 +86,7 @@
     .pgg-amount-words { font-size: 9pt; font-style: italic; margin: 6pt 0; }
 
     /* ---- Terms ---- */
-    .pgg-terms { font-size: 8pt; margin: 10pt 0 4pt; line-height: 1.45; }
+    .pgg-terms { font-size: 8pt; margin: 6pt 0 2pt; line-height: 1.45; }
     .pgg-terms-head { font-weight: bold; margin-bottom: 3pt; }
     .pgg-terms ol { margin: 0; padding-left: 16pt; }
     .pgg-terms li { margin-bottom: 1pt; }
@@ -93,10 +94,10 @@
     .pgg-terms-free strong { color: {{ $navy }}; }
 
     /* ---- Signature ---- */
-    .pgg-sign { margin-top: 10pt; position: relative; }
+    .pgg-sign { margin-top: 6pt; position: relative; }
     .pgg-sign-thanks { font-weight: bold; margin-bottom: 1pt; }
     .pgg-sign-yours { font-weight: bold; margin-bottom: 0; }
-    .pgg-sign-dots { margin-top: 16pt; font-size: 13pt; letter-spacing: 1pt; }
+    .pgg-sign-dots { margin-top: 6pt; font-size: 13pt; letter-spacing: 1pt; }
     .pgg-sign-title { font-weight: bold; }
     .pgg-stamp { position: absolute; left: 4pt; top: 30pt; }
     .pgg-stamp img { width: 78pt; height: 78pt; opacity: 0.92; }
